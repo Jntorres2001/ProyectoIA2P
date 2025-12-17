@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de COVID-19</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+   
+<video autoplay muted loop id="video-fondo">
+    <source src="{{ url_for('static', filename='video/fondo.mp4') }}" type="video/mp4">
+    Tu navegador no soporta video.
+</video>
+
+<div class="container">
+    <h1> Predicción de COVID-19</h1>
+    <p class="subtitulo">Sistema inteligente de apoyo al diagnóstico</p>
+
+    <form method="POST">
+
+        <label>¿Tienes tos?</label>
+        <select name="tos" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <label>¿Tienes fiebre?</label>
+        <select name="fiebre" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <label>¿Tienes dolor de garganta?</label>
+        <select name="dolor_garganta" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <label>¿Tienes dificultad para respirar?</label>
+        <select name="dificultad_respirar" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <label>¿Tienes dolor de cabeza?</label>
+        <select name="dolor_cabeza" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <label>Género</label>
+        <select name="genero" required>
+            <option value="0">Femenino</option>
+            <option value="1">Masculino</option>
+        </select>
+
+        <label>¿Mayor de 60 años?</label>
+        <select name="mayor_60" required>
+            <option value="0">No</option>
+            <option value="1">Sí</option>
+        </select>
+
+        <button type="submit"> Predecir</button>
+    </form>
+
+    {% if resultado %}
+    <div class="resultado {{ clase }}">
+        <h2>Resultado: {{ resultado }}</h2>
+        <p><strong>Probabilidad:</strong> {{ probabilidad }}%</p>
+    </div>
+
+    <div class="semaforo {{ color }}">
+         Nivel de riesgo: <strong>{{ riesgo }}</strong>
+    </div>
+
+    <div class="recomendacion">
+         {{ recomendacion }}
+    </div>
+
+    <div class="explicacion">
+         <strong>Síntoma con mayor influencia:</strong> {{ sintoma_clave }}
+    </div>
+
+    <p class="aviso">
+         Este resultado es solo informativo y no reemplaza un diagnóstico médico.
+    </p>
+    {% endif %}
+
+    <footer>
+        <p><strong>Estudiantes:</strong> Jennifer Torres & Elian Zambrano</p>
+        <p><strong>Materia:</strong> Inteligencia Artificial</p>
+    </footer>
+</div>
+
+</body>
+
+</html>
